@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Scientific Calculator</title>
+    <style>
+        body {
+            background-color: #1e1e24;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+        .calculator-card {
+            background-color: #2a2a35;
+            padding: 25px;
+            border-radius: 12px;
+
+        }
+        h2 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        .grid-operators {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px;
+            background-color: #3e3e4f;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .input-box {
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            background-color: #1e1e24;
+            color: white;
+            border-radius: 6px;
+        }
+        #equal-btn {
+            background-color: #007acc;
+            padding: 12px;
+            margin-top: 10px;
+        }
+        .result-box {
+            margin-top: 20px;
+            background-color: #1e1e24;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h2>Scientific Calc</h2>
+
+    <div class="grid-operators">
+        <button id="btn-add" onclick="selectOperator('add', 'btn-add')">ADD</button>
+        <button id="btn-sub" onclick="selectOperator('sub', 'btn-sub')">SUB</button>
+        <button id="btn-mul" onclick="selectOperator('mul', 'btn-mul')">MUL</button>
+        <button id="btn-divide" onclick="selectOperator('divide', 'btn-divide')">DIV</button>
+        <button id="btn-pow" onclick="selectOperator('pow', 'btn-pow')">POW</button>
+        <button id="btn-log" onclick="selectOperator('log', 'btn-log')">LOG</button>
+        <button id="btn-e" onclick="selectOperator('e', 'btn-e')">exp</button>
+        <button id="btn-sin" onclick="selectOperator('sin', 'btn-sin')">SIN</button>
+        <button id="btn-cos" onclick="selectOperator('cos', 'btn-cos')">COS</button>
+        <button id="btn-tan" onclick="selectOperator('tan', 'btn-tan')">TAN</button>
+        <button id="btn-spimat" onclick="selectOperator('spi','btn-spimat')">Spiral Matrix</button>
+    </div>
+
+    <div id="inputs-container" style="display: none;">
+        <div id="group-num1">
+            <label>Number 1:</label>
+            <input type="number" id="num1" class="input-box" placeholder="0">
+        </div>
+        <div id="group-num2">
+            <label>Number 2:</label>
+            <input type="number" id="num2" class="input-box" placeholder="0">
+        </div>
+        <button id="equal-btn" onclick="executeCalculation()">Calculate</button>
+    </div>
+
+    <div class="result-box">
+        <p id="ans">Select an operation</p>
+    </div>
+</div>
+
+
+    <script>
+        var currentOperator = "";
+        var lastActiveButtonId = "";
+
+        function selectOperator(operator, buttonId) {
+        currentOperator = operator;
+        document.getElementById("ans").innerText = "Enter values and hit Calculate";
+        if (lastActiveButtonId !== "") {
+        document.getElementById(lastActiveButtonId).classList.remove("active-op");
+    }
+        document.getElementById(buttonId).classList.add("active-op");
+        lastActiveButtonId = buttonId;
+
+        // Show/hide inputs depending on operator
+        if (operator === "log" || operator === "e" || operator === "sin" || operator === "cos" || operator === "tan" || operator === "spi") {
+        document.getElementById("group-num2").style.display = "none";
+    } else {
+        document.getElementById("group-num2").style.display = "block";
+    }
+        document.getElementById("inputs-container").style.display = "block";
+    }
+
+        async function executeCalculation() {
+        if (currentOperator === "") return;
+
+        let link = "";
+        let num1 = Number(document.getElementById("num1").value);
+        let num2 = Number(document.getElementById("num2").value);
+
+        // Build URL based on operator
+        if (currentOperator === "add" || currentOperator === "sub" || currentOperator === "mul" || currentOperator === "divide" || currentOperator === "pow") {
+        link = `http://localhost:9090/${currentOperator}/${num1}/${num2}`;
+    } else if (currentOperator === "log" || currentOperator === "e" || currentOperator === "sin" || currentOperator === "cos" || currentOperator === "tan") {
+        link = `http://localhost:8080/${currentOperator}/${num1}`;
+    } else if (currentOperator === "spi") {
+        // Spiral matrix endpoint (no inputs needed)
+        link = `http://localhost:9090/spi`;
+    }
+
+        try {
+        const response = await fetch(link);
+        const text = await response.text();
+        document.getElementById("ans").innerText = text;
+    } catch (err) {
+        document.getElementById("ans").innerText = "Connection Error";
+    }
+    }
+</script>
+
+</body>
+</html>

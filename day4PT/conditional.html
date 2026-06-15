@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <button onclick="check()">Check</button>
+    <p style="color:blue;" id="output"></p>
+    <script>
+        function check(){
+            let num=3;
+            if(num >= 10 && num <50){
+                console.log("num is between 10 and 50");
+                document.getElementById("output").textContent = "num is between 10 and 50";
+            }else if(num >= 50 && num <100){
+                console.log("num is between 50 and 100");
+                document.getElementById("output").textContent = "num is between 50 and 100";
+            }else if(num >= 100){
+                console.log("num is greater than or equal to 100");
+                document.getElementById("output").textContent = "num is greater than or equal to 100";
+            }
+            else{
+                console.log("num is not in the specified ranges");
+                document.getElementById("output").textContent = "num is not in the specified ranges";
+            }
+        }
+    </script>
+    </body>
+</html>
+
+two num , add , print sum of digits of above res , is odd or even , samp n1=100 , n2 =149

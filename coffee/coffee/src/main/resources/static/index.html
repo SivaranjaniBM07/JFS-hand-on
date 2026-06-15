@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Coffee kadai</title>
+</head>
+<body>
+    <form id="forms">
+        Enter order:<input type="text" id="od">
+        <button type="submit">Place order</button>
+    </form>
+    <ol id="lists"></ol>
+    <script>
+        const form=document.getElementById("forms");
+        const list=document.getElementById("lists");
+        fetch("/coffee")
+            .then(res => res.json())
+            .then(data => data.forEach(h=>orderCoffee(h)));
+        form.addEventListener("submit",e =>{
+            e.preventDefault();
+            const fla={
+                order:document.getElementById("od").value
+            };
+            fetch(`/coffee/${fla}`,{
+                method:"POST",
+
+            })
+                .then(res=>res.text())
+                .then(h=>orderCoffee(fla.order));
+                form.reset();
+
+        });
+        function orderCoffee(fla){
+            const li=document.createElement("li");
+            li.textContent=fla;
+            list.appendChild(li);
+        }
+    </script>
+</body>
+</html>

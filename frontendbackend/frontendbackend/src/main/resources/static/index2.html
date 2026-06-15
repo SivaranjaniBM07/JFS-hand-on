@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 10px;
+        }
+
+        #ans {
+            margin-top: 20px;
+            font-size: 20px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+<h1>Addition Using JSON Response</h1>
+
+<input type="number" id="num1" placeholder="Enter First Number">
+<input type="number" id="num2" placeholder="Enter Second Number">
+
+<br><br>
+
+<button onclick="addJSON()">Add</button>
+
+<h2 id="ans"></h2>
+
+<script>
+    async function addJSON() {
+
+        let a = document.getElementById("num1").value;
+        let b = document.getElementById("num2").value;
+
+        const response = await fetch(
+            `http://localhost:8080/add/json/${a}/${b}`
+        );
+
+        const data = await response.json();
+
+        document.getElementById("ans").innerHTML =
+            "Operation: " + data.operation +
+            "<br>Result: " + data.result;
+    }
+</script>
+
+</body>
+</html>

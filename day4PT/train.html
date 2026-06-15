@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h1>Training Page</h1>
+        <input type="number" id="seat" placeholder="Enter seat number">
+        <input type="number" id="tier" placeholder="Enter tier">
+        <button onclick="check()">Check</button>
+        <p id="result"></p>
+        <script>
+            function check(){
+                let seat=document.getElementById("seat").value;
+                let tier=document.getElementById("tier").value;
+                console.log(seat,tier);
+                if(tier === 3){
+                    if(seat <= 0 || seat > 80){
+                        document.getElementById("result").innerText = "Invalid seat number";
+                        return;
+                    }
+                    else {
+                        let val=seat%8;
+                        if(val === 1 || val === 4){
+                            document.getElementById("result").innerText = "Lower berth";
+                        }else if(val === 2 || val === 5){
+                            document.getElementById("result").innerText = "Middle berth";
+                        }else if (val === 3 || val === 6){
+                            document.getElementById("result").innerText = "Upper berth";
+                        }else if(val === 7){
+                            document.getElementById("result").innerText = "Side lower berth";
+                        }else if(val === 0){
+                            document.getElementById("result").innerText = "Side upper berth";
+                        }
+                    }
+                }
+                else {
+                    if(seat <= 0 || seat > 60){
+                        document.getElementById("result").innerText = "Invalid seat number";
+                        return;
+                    }else{
+                        let rem=seat%6;
+                        if(rem === 1 || rem === 3){
+                            document.getElementById("result").innerText = "Lower berth";
+                        }else if(rem === 2 || rem === 4){
+                            document.getElementById("result").innerText = "Upper berth";
+                        }else if (rem === 5){
+                            document.getElementById("result").innerText = "Side lower berth";
+                        }else if(rem === 0){
+                            document.getElementById("result").innerText = "Side upper berth";
+
+                        }
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>
